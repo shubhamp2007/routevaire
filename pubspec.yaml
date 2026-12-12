@@ -11,7 +11,6 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.5.1
-  google_fonts: 8.2.1
   dio: ^5.11.1
   flutter_dotenv: ^6.0.2
   flutter_bloc: ^9.1.2
@@ -26,3 +25,9 @@ flutter:
   assets:
     - .env
     - assets/icons/
+    - assets/fonts/
+  fonts:
+    - family: GoogleSansFlex
+      fonts:
+        - asset: assets/fonts/GoogleSansFlex-VariableFont.ttf
+          weight: 400

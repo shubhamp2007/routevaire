@@ -67,15 +67,6 @@ class LabeledField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: textStyle,
-            errorText: errorText,
-            helperText: ' ',
-            helperStyle: const TextStyle(fontSize: 12, height: 1),
-            errorStyle: const TextStyle(
-              color: AppColors.errorRed,
-              fontSize: 12,
-              height: 1,
-            ),
-            errorMaxLines: 1,
             filled: true,
             fillColor: Colors.black,
             isDense: true,
@@ -108,6 +99,17 @@ class LabeledField extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          errorText ?? '',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: AppColors.errorRed,
+            fontSize: 12,
+            height: 1,
           ),
         ),
       ],

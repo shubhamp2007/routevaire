@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../models/auth_tokens.dart';
@@ -131,7 +133,21 @@ class AuthRepository {
         return error;
       }
     }
+    if (_isNetworkError(e)) {
+      return 'Network error';
+    }
     return e.message ?? 'Something went wrong';
+  }
+
+  bool _isNetworkError(DioException e) {
+    return switch (e.type) {
+      DioExceptionType.connectionError ||
+      DioExceptionType.connectionTimeout ||
+      DioExceptionType.sendTimeout ||
+      DioExceptionType.receiveTimeout => true,
+      DioExceptionType.unknown => e.error is SocketException,
+      _ => false,
+    };
   }
 }
 
