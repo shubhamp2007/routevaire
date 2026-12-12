@@ -3,6 +3,13 @@ import 'package:flutter/material.dart';
 import '../../views/view.dart';
 import 'routes_name.dart';
 
+class VerifyOtpArgs {
+  final String email;
+  final bool isPasswordReset;
+
+  const VerifyOtpArgs({required this.email, this.isPasswordReset = false});
+}
+
 class Routes {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -11,11 +18,21 @@ class Routes {
       case RouteName.signupScreen:
         return MaterialPageRoute(builder: (_) => const SignupScreen());
       case RouteName.verifyOtpScreen:
-        return MaterialPageRoute(builder: (_) => const VerifyOtpScreen());
+        final args = settings.arguments as VerifyOtpArgs? ??
+            const VerifyOtpArgs(email: '');
+        return MaterialPageRoute(
+          builder: (_) => VerifyOtpScreen(
+            email: args.email,
+            isPasswordReset: args.isPasswordReset,
+          ),
+        );
       case RouteName.forgotPasswordScreen:
         return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
       case RouteName.changePasswordScreen:
-        return MaterialPageRoute(builder: (_) => const ChangePasswordScreen());
+        final resetToken = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (_) => ChangePasswordScreen(resetToken: resetToken),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:routevaire/config/app_colors.dart';
 
 class LabeledField extends StatelessWidget {
   const LabeledField({
@@ -12,6 +13,9 @@ class LabeledField extends StatelessWidget {
     this.textInputAction = TextInputAction.next,
     this.autofillHints,
     this.onSubmitted,
+    this.controller,
+    this.onChanged,
+    this.isValid = true,
   });
 
   final String label;
@@ -23,6 +27,9 @@ class LabeledField extends StatelessWidget {
   final TextInputAction textInputAction;
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onSubmitted;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
+  final bool isValid;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(16),
@@ -47,6 +54,8 @@ class LabeledField extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         TextField(
+          controller: controller,
+          onChanged: onChanged,
           onSubmitted: onSubmitted,
           obscureText: obscure,
           keyboardType: keyboardType,
@@ -59,14 +68,27 @@ class LabeledField extends StatelessWidget {
             hintText: hint,
             hintStyle: textStyle,
             errorText: errorText,
+            helperText: ' ',
+            helperStyle: const TextStyle(fontSize: 12, height: 1),
+            errorStyle: const TextStyle(
+              color: AppColors.errorRed,
+              fontSize: 12,
+              height: 1,
+            ),
+            errorMaxLines: 1,
             filled: true,
             fillColor: Colors.black,
             isDense: true,
             contentPadding: const EdgeInsets.all(18),
-            enabledBorder: _border(Color(0xFF7D7D7D)),
-            focusedBorder: _border(Color(0xFFC291FF)),
-            errorBorder: _border(Colors.redAccent),
-            focusedErrorBorder: _border(Colors.redAccent),
+            border: _border(isValid ? AppColors.brightViolet : AppColors.gray),
+            enabledBorder: _border(
+              isValid ? AppColors.brightViolet : AppColors.gray,
+            ),
+            focusedBorder: _border(
+              isValid ? AppColors.brightViolet : AppColors.lavender,
+            ),
+            errorBorder: _border(AppColors.errorRed),
+            focusedErrorBorder: _border(AppColors.errorRed),
             suffixIconConstraints: const BoxConstraints(
               minWidth: 48,
               minHeight: 46,
