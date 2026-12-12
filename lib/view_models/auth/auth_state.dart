@@ -54,6 +54,10 @@ class AuthLoggedOut extends AuthState {
   const AuthLoggedOut();
 }
 
+class AuthUnauthenticated extends AuthState {
+  const AuthUnauthenticated();
+}
+
 class AuthFailure extends AuthState {
   final String message;
 

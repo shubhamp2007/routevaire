@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'gradient_button.dart';
+import '../../widgets/gradient_button.dart';
 
 import 'package:routevaire/config/app_colors.dart';
 import 'package:routevaire/config/routes/routes_name.dart';
@@ -55,7 +55,7 @@ class AuthLayout extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 100, bottom: 50),
                     child: Center(
                       child: SvgPicture.asset(
-                        'assets/icons/routeviare.svg',
+                        'assets/icons/routevaire.svg',
                         width: 100,
                         height: 100,
                       ),
@@ -176,9 +176,10 @@ class AuthLayout extends StatelessWidget {
                               );
                             }
                           },
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        color: Colors.white,
+                      icon: SvgPicture.asset(
+                        'assets/icons/external/famicons_chevron-back.svg',
+                        width: 24,
+                        height: 24,
                       ),
                       tooltip: 'Back',
                     ),

@@ -18,7 +18,8 @@ class Routes {
       case RouteName.signupScreen:
         return MaterialPageRoute(builder: (_) => const SignupScreen());
       case RouteName.verifyOtpScreen:
-        final args = settings.arguments as VerifyOtpArgs? ??
+        final args =
+            settings.arguments as VerifyOtpArgs? ??
             const VerifyOtpArgs(email: '');
         return MaterialPageRoute(
           builder: (_) => VerifyOtpScreen(
@@ -33,6 +34,8 @@ class Routes {
         return MaterialPageRoute(
           builder: (_) => ChangePasswordScreen(resetToken: resetToken),
         );
+      case RouteName.homeScreen:
+        return MaterialPageRoute(builder: (_) => HomeScreen());
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

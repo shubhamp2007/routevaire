@@ -16,6 +16,8 @@ class LabeledField extends StatelessWidget {
     this.controller,
     this.onChanged,
     this.isValid = true,
+    this.focusNode,
+    this.errorWidget,
   });
 
   final String label;
@@ -30,6 +32,8 @@ class LabeledField extends StatelessWidget {
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final bool isValid;
+  final FocusNode? focusNode;
+  final Widget? errorWidget;
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(16),
@@ -55,6 +59,7 @@ class LabeledField extends StatelessWidget {
         const SizedBox(height: 4),
         TextField(
           controller: controller,
+          focusNode: focusNode,
           onChanged: onChanged,
           onSubmitted: onSubmitted,
           obscureText: obscure,
@@ -102,16 +107,17 @@ class LabeledField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          errorText ?? '',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.errorRed,
-            fontSize: 12,
-            height: 1,
-          ),
-        ),
+        errorWidget ??
+            Text(
+              errorText ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppColors.errorRed,
+                fontSize: 12,
+                height: 1,
+              ),
+            ),
       ],
     );
   }

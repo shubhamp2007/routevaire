@@ -3,12 +3,14 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 
 import '../models/auth_tokens.dart';
-import '../service.dart';
+import '../services/dio.dart';
+import '../services/storage.dart';
 
 class AuthRepository {
   final DioClient _client;
+  final TokenStorage _tokenStorage;
 
-  AuthRepository(this._client);
+  AuthRepository(this._client, this._tokenStorage);
 
   Future<String> register({
     required String email,
@@ -36,7 +38,9 @@ class AuthRepository {
       'email': email,
       'otp': otp,
     });
-    return AuthTokens.fromJson(data);
+    final tokens = AuthTokens.fromJson(data);
+    await _tokenStorage.saveTokens(tokens);
+    return tokens;
   }
 
   Future<String> resendOtp({required String email}) async {
@@ -52,7 +56,9 @@ class AuthRepository {
       'email': email,
       'password': password,
     });
-    return AuthTokens.fromJson(data);
+    final tokens = AuthTokens.fromJson(data);
+    await _tokenStorage.saveTokens(tokens);
+    return tokens;
   }
 
   Future<String> forgotPassword({required String email}) async {
@@ -84,21 +90,44 @@ class AuthRepository {
     return data['message'] as String? ?? 'Password reset successful';
   }
 
-  Future<AuthTokens> refreshToken({required String refreshToken}) async {
-    final data = await _post('/auth/refresh', {
-      'refresh_token': refreshToken,
-    });
-    return AuthTokens.fromJson(data);
+  Future<AuthTokens> refreshToken() async {
+    final data = await _post('/auth/refresh');
+    final tokens = AuthTokens.fromJson(data);
+    await _tokenStorage.saveTokens(tokens);
+    return tokens;
   }
 
-  Future<void> logout({required String refreshToken}) async {
-    await _post('/auth/logout', {'refresh_token': refreshToken});
+  Future<AuthTokens?> checkAuthStatus() async {
+    if (!await _client.hasCookiesFor('/auth/refresh')) {
+      return null;
+    }
+
+    try {
+      return await refreshToken();
+    } on _AuthApiException catch (e) {
+      if (e.statusCode == 400 || e.statusCode == 401 || e.statusCode == 403) {
+        await _tokenStorage.clearTokens();
+        await _client.clearCookies();
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> logout() async {
+    try {
+      await _post('/auth/logout');
+    } finally {
+      await _tokenStorage.clearTokens();
+      await _client.clearCookies();
+    }
   }
 
   Future<Map<String, dynamic>> _post(
-    String path,
-    Map<String, dynamic> body,
-  ) async {
+    String path, [
+    Map<String, dynamic>? body,
+  ]) async {
     try {
       final response = await _client.dio.post<Map<String, dynamic>>(
         path,

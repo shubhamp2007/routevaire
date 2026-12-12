@@ -61,8 +61,14 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           );
         } else if (state is AuthAuthenticated) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text('Logged in successfully')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Logged in successfully')),
+          );
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            RouteName.homeScreen,
+            (route) => false,
+          );
         }
       },
       builder: (context, state) {

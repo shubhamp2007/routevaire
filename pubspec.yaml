@@ -14,6 +14,9 @@ dependencies:
   dio: ^5.11.1
   flutter_dotenv: ^6.0.2
   flutter_bloc: ^9.1.2
+  flutter_secure_storage: ^9.2.4
+  cookie_jar: ^4.0.9
+  dio_cookie_manager: ^3.5.0
 
 dev_dependencies:
   flutter_test:
@@ -25,6 +28,7 @@ flutter:
   assets:
     - .env
     - assets/icons/
+    - assets/icons/external/
     - assets/fonts/
   fonts:
     - family: GoogleSansFlex

@@ -8,6 +8,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _repository;
 
   AuthBloc(this._repository) : super(const AuthInitial()) {
+    on<AuthCheckRequested>(_onCheckAuth);
     on<AuthRegisterRequested>(_onRegister);
     on<AuthVerifyEmailRequested>(_onVerifyEmail);
     on<AuthResendOtpRequested>(_onResendOtp);
@@ -17,6 +18,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthResetPasswordRequested>(_onResetPassword);
     on<AuthRefreshTokenRequested>(_onRefreshToken);
     on<AuthLogoutRequested>(_onLogout);
+  }
+
+  Future<void> _onCheckAuth(
+    AuthCheckRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    final tokens = await _repository.checkAuthStatus();
+    if (tokens != null) {
+      emit(AuthAuthenticated(tokens));
+    } else {
+      emit(const AuthUnauthenticated());
+    }
   }
 
   Future<void> _onRegister(
@@ -110,9 +124,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     await _run(emit, () async {
-      final tokens = await _repository.refreshToken(
-        refreshToken: event.refreshToken,
-      );
+      final tokens = await _repository.refreshToken();
       emit(AuthAuthenticated(tokens));
     });
   }
@@ -122,7 +134,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     await _run(emit, () async {
-      await _repository.logout(refreshToken: event.refreshToken);
+      await _repository.logout();
       emit(const AuthLoggedOut());
     });
   }

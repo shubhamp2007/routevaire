@@ -2,6 +2,10 @@ sealed class AuthEvent {
   const AuthEvent();
 }
 
+class AuthCheckRequested extends AuthEvent {
+  const AuthCheckRequested();
+}
+
 class AuthRegisterRequested extends AuthEvent {
   final String email;
   final String password;
@@ -55,13 +59,9 @@ class AuthResetPasswordRequested extends AuthEvent {
 }
 
 class AuthRefreshTokenRequested extends AuthEvent {
-  final String refreshToken;
-
-  const AuthRefreshTokenRequested({required this.refreshToken});
+  const AuthRefreshTokenRequested();
 }
 
 class AuthLogoutRequested extends AuthEvent {
-  final String refreshToken;
-
-  const AuthLogoutRequested({required this.refreshToken});
+  const AuthLogoutRequested();
 }

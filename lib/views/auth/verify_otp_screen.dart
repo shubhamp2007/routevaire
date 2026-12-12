@@ -192,10 +192,14 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
             arguments: state.resetToken,
           );
         } else if (state is AuthAuthenticated) {
-          debugPrint('Authenticated with tokens: ${state.tokens}');
-          ScaffoldMessenger.of(context)
-              .showSnackBar(const SnackBar(content: Text('Email verified')));
-          Navigator.pushReplacementNamed(context, RouteName.loginScreen);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Signed up successfully')),
+          );
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            RouteName.homeScreen,
+            (route) => false,
+          );
         }
       },
       builder: (context, state) {
@@ -258,48 +262,48 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
             const SizedBox(height: 72),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    'Didn\'t receive the code ?',
-                    style: TextStyle(fontSize: 15),
+              children: [
+                const Text(
+                  'Didn\'t receive the code ?',
+                  style: TextStyle(fontSize: 15),
+                ),
+                TextButton(
+                  onPressed: _secondsRemaining == 0 && state is! AuthLoading
+                      ? _resend
+                      : null,
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  TextButton(
-                    onPressed: _secondsRemaining == 0 && state is! AuthLoading
-                        ? _resend
-                        : null,
-                    style: TextButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    child: Text(
-                      'Resend',
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: _secondsRemaining == 0 && state is! AuthLoading
-                            ? AppColors.lavender
-                            : Colors.white,
-                        decoration:
-                            _secondsRemaining == 0 && state is! AuthLoading
-                            ? TextDecoration.underline
-                            : TextDecoration.none,
-                        decorationColor:
-                            _secondsRemaining == 0 && state is! AuthLoading
-                            ? AppColors.lavender
-                            : Colors.white,
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 64,
-                    child: Text(
-                      _formattedTimer,
-                      textAlign: TextAlign.left,
-                      style: const TextStyle(fontSize: 15),
+                  child: Text(
+                    'Resend',
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: _secondsRemaining == 0 && state is! AuthLoading
+                          ? AppColors.lavender
+                          : Colors.white,
+                      decoration:
+                          _secondsRemaining == 0 && state is! AuthLoading
+                          ? TextDecoration.underline
+                          : TextDecoration.none,
+                      decorationColor:
+                          _secondsRemaining == 0 && state is! AuthLoading
+                          ? AppColors.lavender
+                          : Colors.white,
                     ),
                   ),
-                ],
-              ),
+                ),
+                SizedBox(
+                  width: 64,
+                  child: Text(
+                    _formattedTimer,
+                    textAlign: TextAlign.left,
+                    style: const TextStyle(fontSize: 15),
+                  ),
+                ),
+              ],
+            ),
           ],
         );
       },
